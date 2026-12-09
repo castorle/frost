@@ -1,0 +1,29 @@
+{
+  "default": {
+    "battery": "auto",
+    "brightness": "auto",
+    "modes": "desktop",
+    "vr": false,
+    "rebootToWindows": "auto",
+    "screenRes": "auto",
+    "surfaceShadow": true,
+    "wallhaven": {
+      "categories": "110"
+    }
+  },
+  "fixe": {
+    "battery": false,
+    "brightness": false,
+    "modes": "desktop",
+    "vr": true,
+    "rebootToWindows": false
+  },
+  "portable": {
+    "battery": true,
+    "brightness": true,
+    "modes": "power-profiles",
+    "surfaceShadow": false,
+    "vr": false,
+    "rebootToWindows": "auto"
+  }
+}

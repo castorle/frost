@@ -1,0 +1,82 @@
+/* Spotify aux couleurs de frost (Spicetify), généré par matugen. Épuré : aplats, sans
+ * dégradés, coins arrondis, accent sur la lecture. Hyprland rend la fenêtre translucide. */
+
+/* Accent : bouton lecture, barre de progression et de volume */
+.encore-bright-accent-set,
+.encore-inverted-light-set,
+.x-progressBar-fillColor {
+  background-color: var(--spice-button-active) !important;
+}
+.encore-bright-accent-set {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Panneaux arrondis, sans bordure */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar > div,
+.main-yourLibraryX-libraryContainer {
+  border-radius: 14px !important;
+}
+
+/* Recherche et filtres en pilules */
+.x-filterBox-expandButton,
+.main-topBar-searchBar,
+.search-searchCategory-categoryGrid button,
+.main-home-filterChipsSection button {
+  border-radius: 999px !important;
+}
+.main-topBar-searchBar,
+#recent-searches-dropdown > div {
+  background-color: var(--spice-main-elevated) !important;
+}
+
+/* Transitions douces au survol */
+button,
+.main-trackList-trackListRow,
+.main-contextMenu-menuItemButton {
+  transition: color 200ms cubic-bezier(0, 0.55, 0.45, 1), background-color 200ms cubic-bezier(0, 0.55, 0.45, 1) !important;
+}
+
+/* Aplats : pas de dégradés d'en-tête (playlists, albums, accueil) */
+.main-home-homeHeader,
+.main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background {
+  display: none !important;
+}
+.main-entityHeader-backgroundColor,
+.main-topBar-background {
+  background: var(--spice-main) !important;
+  background-image: none !important;
+}
+.main-home-filterChipsContainer,
+.main-home-filterChipsSection {
+  background: transparent !important;
+}
+.main-view-container__scroll-node-child div[style*="--background-base"]:not([style*="--background-base-min-contrast"]) {
+  display: none !important;
+}
+
+/* Pochettes : coins arrondis, ombre légère */
+.main-entityHeader-shadow,
+.main-image-image {
+  border-radius: 10px;
+}
+.main-entityHeader-shadow {
+  box-shadow: 0 6px 24px rgba(var(--spice-rgb-shadow), 0.35);
+}
+
+/* Ligne de piste sélectionnée : pastille d'accent douce */
+.main-trackList-trackListRow.main-trackList-selected,
+.main-trackList-trackListRow:focus-within {
+  background-color: {{colors.primary.default.rgba | set_alpha: 0.14}} !important;
+}
+
+/* Barres de défilement fines */
+.os-scrollbar-handle {
+  background: {{colors.on_surface.default.rgba | set_alpha: 0.18}} !important;
+  border-radius: 8px;
+}
+.os-scrollbar-vertical > .os-scrollbar-track {
+  width: 4px;
+}

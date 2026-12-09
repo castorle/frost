@@ -1,0 +1,23 @@
+{
+  "_": "Animations d'Hyprland, lues par hypr/hyprland.lua au démarrage et par services/Design.qml (vitesse réglable). Durées en ms à vitesse normale. Mêmes courbes que le shell.",
+  "curves": {
+    "frostOut": [[0.33, 1], [0.68, 1]],
+    "frostIn": [[0.32, 0], [0.67, 0]]
+  },
+  "animations": [
+    ["windowsIn", 260, "frostOut", "popin 92%"],
+    ["windowsOut", 180, "frostIn", "popin 94%"],
+    ["windowsMove", 260, "frostOut", "slide"],
+    ["fadeIn", 200, "frostOut"],
+    ["fadeOut", 150, "frostIn"],
+    ["border", 300, "frostOut"],
+    ["layersIn", 200, "frostOut", "popin 94%"],
+    ["layersOut", 150, "frostIn", "popin 96%"],
+    ["fadeLayersIn", 200, "frostOut"],
+    ["fadeLayersOut", 150, "frostIn"],
+    ["workspaces", 300, "frostOut", "slide"],
+    ["specialWorkspaceIn", 260, "frostOut", "slidevert"],
+    ["specialWorkspaceOut", 200, "frostIn", "slidevert"],
+    ["zoomFactor", 300, "frostOut"]
+  ]
+}

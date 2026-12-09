@@ -1,0 +1,6 @@
+# Repli de PAM pour ce dossier (lock/pam) : tout refuser. Seul password.conf sert ;
+# sans ce fichier, PAM journalise « no default config other » à chaque déverrouillage.
+auth required pam_deny.so
+account required pam_deny.so
+password required pam_deny.so
+session required pam_deny.so

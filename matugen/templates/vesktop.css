@@ -1,0 +1,298 @@
+/**
+ * @name Frost
+ * @description Verre dépoli aux couleurs du shell frost (généré par matugen). Base : Midnight de refact0r.
+ * @author frost
+ * @version 1.0.0
+ * @website https://github.com/refact0r/midnight-discord
+*/
+/* Base maintenue (suit les changements d'interface de Discord) : Midnight, MIT, refact0r */
+@import url("https://refact0r.github.io/midnight-discord/build/midnight.css");
+
+body {
+  --font: "Manrope";
+  --code-font: "JetBrainsMono Nerd Font";
+  font-weight: 450;
+
+  --gap: 10px;
+  --divider-thickness: 3px;
+  --border-thickness: 1px;
+
+  --animations: on;
+  --list-item-transition: 0.2s ease;
+  --dms-icon-svg-transition: 0.4s ease;
+  --border-hover-transition: 0.2s ease;
+
+  --top-bar-height: var(--gap);
+  --top-bar-button-position: titlebar;
+  --top-bar-title-position: off;
+  --subtle-top-bar-title: off;
+
+  --custom-window-controls: on;
+  --window-control-size: 14px;
+
+  --custom-dms-icon: off;
+  --custom-dms-background: off;
+  --background-image: off;
+
+  /* Verre dépoli : fenêtre transparente (Vesktop) + flou d'Hyprland. Le calque de fond
+     est retiré : les panneaux flottent au-dessus du bureau flouté, séparés par l'espace. */
+  --transparency-tweaks: on;
+  --remove-bg-layer: on;
+  --panel-blur: off;
+  --blur-amount: 12px;
+  --bg-floating: {{colors.surface_container_high.default.rgba | set_alpha: 0.96}};
+
+  --custom-chatbar: separated;
+  --chatbar-height: 52px;
+  --small-user-panel: off;
+}
+
+:root {
+  --colors: on;
+
+  /* Texte */
+  --text-0: {{colors.on_primary.default.hex}};
+  --text-1: {{colors.on_surface.default.hex}};
+  --text-2: {{colors.on_surface.default.hex}};
+  --text-3: {{colors.on_surface.default.hex}};
+  --text-4: {{colors.on_surface_variant.default.hex}};
+  --text-5: {{colors.outline.default.hex}};
+
+  /* Fonds translucides. --frost-alpha : « Transparence des applis » (Paramètres →
+     Design), réécrit par tools/apply-app-opacity.sh */
+  --frost-alpha: 0.62;
+  --bg-1: rgb({{colors.surface_container_highest.default.red}} {{colors.surface_container_highest.default.green}} {{colors.surface_container_highest.default.blue}} / min(1, calc(var(--frost-alpha) + 0.08)));
+  --bg-2: rgb({{colors.surface_container_high.default.red}} {{colors.surface_container_high.default.green}} {{colors.surface_container_high.default.blue}} / calc(var(--frost-alpha) * 0.9));
+  --bg-3: rgb({{colors.surface.default.red}} {{colors.surface.default.green}} {{colors.surface.default.blue}} / calc(var(--frost-alpha) * 0.8));
+  --bg-4: rgb({{colors.surface_container.default.red}} {{colors.surface_container.default.green}} {{colors.surface_container.default.blue}} / var(--frost-alpha));
+  --hover: {{colors.on_surface.default.rgba | set_alpha: 0.06}};
+  --active: {{colors.on_surface.default.rgba | set_alpha: 0.1}};
+  --active-2: {{colors.on_surface.default.rgba | set_alpha: 0.18}};
+  --message-hover: {{colors.on_surface.default.rgba | set_alpha: 0.04}};
+
+  /* Accent du shell */
+  --accent-1: {{colors.primary.default.hex}};
+  --accent-2: {{colors.primary.default.hex}};
+  --accent-3: {{colors.primary.default.hex}};
+  --accent-4: {{colors.primary.default.rgba | set_alpha: 0.85}};
+  --accent-5: {{colors.primary.default.rgba | set_alpha: 0.7}};
+  --accent-new: {{colors.red.default.hex}};
+  --mention: linear-gradient(to right, {{colors.primary.default.rgba | set_alpha: 0.12}} 40%, transparent);
+  --mention-hover: linear-gradient(to right, {{colors.primary.default.rgba | set_alpha: 0.07}} 40%, transparent);
+  --reply: linear-gradient(to right, {{colors.on_surface.default.rgba | set_alpha: 0.08}} 40%, transparent);
+  --reply-hover: linear-gradient(to right, {{colors.on_surface.default.rgba | set_alpha: 0.04}} 40%, transparent);
+
+  /* Statuts */
+  --online: {{colors.green.default.hex}};
+  --dnd: {{colors.red.default.hex}};
+  --idle: {{colors.yellow.default.hex}};
+  --streaming: {{colors.magenta.default.hex}};
+  --offline: {{colors.outline.default.hex}};
+
+  /* Bordures discrètes */
+  --border-light: transparent;
+  --border: {{colors.outline_variant.default.rgba | set_alpha: 0.35}};
+  --button-border: transparent;
+
+  /* Couleurs de base (harmonisées avec l'accent) */
+  --red-1: {{colors.red.default.hex}};
+  --red-2: {{colors.red.default.hex}};
+  --red-3: {{colors.red.default.hex}};
+  --red-4: {{colors.red.default.rgba | set_alpha: 0.85}};
+  --red-5: {{colors.red.default.rgba | set_alpha: 0.7}};
+  --green-1: {{colors.green.default.hex}};
+  --green-2: {{colors.green.default.hex}};
+  --green-3: {{colors.green.default.hex}};
+  --green-4: {{colors.green.default.rgba | set_alpha: 0.85}};
+  --green-5: {{colors.green.default.rgba | set_alpha: 0.7}};
+  --blue-1: {{colors.primary.default.hex}};
+  --blue-2: {{colors.primary.default.hex}};
+  --blue-3: {{colors.primary.default.hex}};
+  --blue-4: {{colors.primary.default.rgba | set_alpha: 0.85}};
+  --blue-5: {{colors.primary.default.rgba | set_alpha: 0.7}};
+  --yellow-1: {{colors.yellow.default.hex}};
+  --yellow-2: {{colors.yellow.default.hex}};
+  --yellow-3: {{colors.yellow.default.hex}};
+  --yellow-4: {{colors.yellow.default.rgba | set_alpha: 0.85}};
+  --yellow-5: {{colors.yellow.default.rgba | set_alpha: 0.7}};
+  --purple-1: {{colors.magenta.default.hex}};
+  --purple-2: {{colors.magenta.default.hex}};
+  --purple-3: {{colors.magenta.default.hex}};
+  --purple-4: {{colors.magenta.default.rgba | set_alpha: 0.85}};
+  --purple-5: {{colors.magenta.default.rgba | set_alpha: 0.7}};
+}
+
+/* ── Corrections de Midnight ─────────────────────────────────────────────────────────
+   Midnight laisse des couleurs de test (lime, magenta, yellow, red, blue) sur les
+   variables de Discord qu'il n'a pas encore thémées : nouveaux boutons, interrupteurs,
+   badges, spoilers, icônes… Même sélecteur que Midnight, déclaré après l'import : gagne.
+   Les menus, popups et fenêtres modales reçoivent aussi un fond presque opaque (Midnight
+   ne leur donne --bg-floating qu'avec --panel-blur, sinon --bg-3, trop transparent). */
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+  /* Menus, popups, fenêtres modales */
+  --background-surface-high: {{colors.surface_container_high.default.rgba | set_alpha: 0.95}};
+  --background-surface-higher: {{colors.surface_container_high.default.rgba | set_alpha: 0.95}};
+  --background-surface-highest: {{colors.surface_container_highest.default.rgba | set_alpha: 0.96}};
+  --modal-background: {{colors.surface_container.default.rgba | set_alpha: 0.95}};
+  --user-profile-activity-toolbar-background: {{colors.surface_container_high.default.rgba | set_alpha: 0.95}};
+  --context-menu-backdrop-background: transparent;
+  --overlay-backdrop-lightbox: rgb(0 0 0 / 0.85);
+  --mobile-background-scrim-opaque: rgb(0 0 0 / 0.6);
+  --mobile-expression-picker-background-default: var(--background-surface-high);
+
+  /* Boutons (refonte de Discord) */
+  --redesign-button-primary-background: var(--accent-2);
+  --redesign-button-primary-pressed-background: var(--accent-4);
+  --redesign-button-primary-text: var(--text-0);
+  --redesign-button-primary-alt-border: var(--border);
+  --redesign-button-primary-overlay-background: var(--active-2);
+  --redesign-button-primary-overlay-pressed-background: var(--active);
+  --redesign-button-primary-overlay-text: var(--text-1);
+  --redesign-button-secondary-border: transparent;
+  --redesign-button-secondary-pressed-border: transparent;
+  --redesign-button-secondary-overlay-background: var(--active);
+  --redesign-button-secondary-overlay-pressed-background: var(--active-2);
+  --redesign-button-secondary-overlay-text: var(--text-1);
+  --redesign-button-tertiary-background: transparent;
+  --redesign-button-tertiary-pressed-background: var(--active);
+  --redesign-button-tertiary-text: var(--text-2);
+  --redesign-button-tertiary-pressed-text: var(--text-1);
+  --redesign-button-selected-background: var(--active-2);
+  --redesign-button-selected-pressed-background: var(--active);
+  --redesign-button-selected-text: var(--text-1);
+  --redesign-button-active-background: var(--accent-2);
+  --redesign-button-active-pressed-background: var(--accent-4);
+  --redesign-button-active-text: var(--text-0);
+  --redesign-button-positive-background: var(--green-2);
+  --redesign-button-danger-background: var(--red-2);
+  --redesign-button-destructive-background: var(--red-2);
+  --redesign-button-destructive-pressed-background: var(--red-4);
+  --redesign-button-destructive-text: {{colors.surface.default.hex}};
+  --redesign-button-premium-primary-pressed-background: var(--purple-4);
+  --redesign-button-premium-primary-purple-for-gradient: var(--purple-2);
+  --redesign-button-premium-primary-purple-for-gradient-2: var(--purple-3);
+  --redesign-button-premium-primary-pink-for-gradient: var(--red-2);
+  --button-danger-background-disabled: var(--red-5);
+  --button-outline-brand-background-hover: {{colors.primary.default.rgba | set_alpha: 0.1}};
+  --button-outline-brand-border-active: var(--accent-2);
+  --control-brand-foreground-new: var(--accent-2);
+
+  /* Interrupteurs, cases, boutons radio */
+  --switch-background-active: var(--accent-4);
+  --switch-thumb-icon-active: var(--accent-2);
+  --switch-thumb-icon-default: var(--text-5);
+  --checkbox-background-active: var(--accent-2);
+  --radio-foreground-default: var(--text-4);
+  --radio-foreground-hover: var(--text-3);
+  --radio-foreground-active: var(--accent-2);
+
+  /* Icônes et textes inversés */
+  --icon-invert: {{colors.surface.default.hex}};
+  --icon-transparent: transparent;
+  --text-invert: {{colors.surface.default.hex}};
+  --text-overlay-dark: {{colors.surface.default.hex}};
+  --logo-primary: var(--text-1);
+  --mobile-text-heading-primary: var(--text-1);
+  --navigator-header-tint: transparent;
+
+  /* Statuts */
+  --status-positive-text: {{colors.surface.default.hex}};
+  --status-warning-background: var(--yellow-2);
+  --status-warning-text: {{colors.surface.default.hex}};
+
+  /* Champs de saisie */
+  --input-border-error-hover: var(--red-2);
+  --input-border-readonly: var(--border);
+  --input-foreground-placeholder: var(--text-5);
+
+  /* Cartes, intégrations, sondages, fils */
+  --card-primary-pressed-bg: var(--active);
+  --card-secondary-pressed-bg: var(--active);
+  --chat-background: transparent;
+  --chat-border: var(--border);
+  --panel-bg: var(--bg-4);
+  --embed-background: var(--bg-2);
+  --embed-background-alternate: var(--bg-1);
+  --experimental-avatar-embed-bg: var(--bg-2);
+  --polls-normal-image-background: var(--bg-3);
+  --thread-channel-spine: var(--active-2);
+  --message-automod-background-default: {{colors.red.default.rgba | set_alpha: 0.08}};
+  --message-automod-background-hover: {{colors.red.default.rgba | set_alpha: 0.12}};
+
+  /* Spoilers (le fond doit cacher le texte) */
+  --spoiler-hidden-background: {{colors.surface_container_highest.default.hex}};
+  --spoiler-hidden-background-hover: {{colors.surface_bright.default.hex}};
+  --spoiler-revealed-background: var(--active);
+
+  /* Barre de défilement */
+  --scrollbar-auto-scrollbar-color-thumb: var(--active-2);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+
+  /* Profils */
+  --profile-gradient-overlay: rgb(0 0 0 / 0.45);
+  --profile-gradient-overlay-synced-with-user-theme: rgb(0 0 0 / 0.45);
+  --profile-gradient-note-background: var(--hover);
+  --profile-gradient-section-box: var(--hover);
+  --profile-gradient-role-pill-background: var(--active);
+  --profile-gradient-role-pill-border: var(--border);
+
+  /* Monétisation des créateurs */
+  --creator-revenue-icon-gradient-start: var(--accent-2);
+  --creator-revenue-icon-gradient-end: var(--purple-2);
+  --creator-revenue-info-box-background: var(--bg-2);
+  --creator-revenue-info-box-border: var(--border);
+  --creator-revenue-locked-channel-icon: var(--text-4);
+  --creator-revenue-progress-bar: var(--accent-2);
+
+  /* Badges (« chips ») : fond teinté, texte de la couleur */
+  --chip-blurple-dark-background: {{colors.primary.default.rgba | set_alpha: 0.16}};
+  --chip-blurple-medium-background: {{colors.primary.default.rgba | set_alpha: 0.16}};
+  --chip-blurple-light-background: {{colors.primary.default.rgba | set_alpha: 0.16}};
+  --chip-blurple-dark-text: var(--accent-2);
+  --chip-blurple-medium-text: var(--accent-2);
+  --chip-blurple-light-text: var(--accent-2);
+  --chip-gray-dark-background: var(--active);
+  --chip-gray-medium-background: var(--active);
+  --chip-gray-light-background: var(--active);
+  --chip-gray-dark-text: var(--text-3);
+  --chip-gray-medium-text: var(--text-3);
+  --chip-gray-light-text: var(--text-3);
+  --chip-green-dark-background: {{colors.green.default.rgba | set_alpha: 0.16}};
+  --chip-green-medium-background: {{colors.green.default.rgba | set_alpha: 0.16}};
+  --chip-green-light-background: {{colors.green.default.rgba | set_alpha: 0.16}};
+  --chip-green-dark-text: var(--green-2);
+  --chip-green-medium-text: var(--green-2);
+  --chip-green-light-text: var(--green-2);
+  --chip-orange-dark-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-orange-medium-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-orange-light-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-orange-dark-text: var(--yellow-2);
+  --chip-orange-medium-text: var(--yellow-2);
+  --chip-orange-light-text: var(--yellow-2);
+  --chip-yellow-dark-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-yellow-medium-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-yellow-light-background: {{colors.yellow.default.rgba | set_alpha: 0.16}};
+  --chip-yellow-dark-text: var(--yellow-2);
+  --chip-yellow-medium-text: var(--yellow-2);
+  --chip-yellow-light-text: var(--yellow-2);
+  --chip-red-dark-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-red-medium-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-red-light-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-red-dark-text: var(--red-2);
+  --chip-red-medium-text: var(--red-2);
+  --chip-red-light-text: var(--red-2);
+  --chip-pink-dark-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-pink-medium-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-pink-light-background: {{colors.red.default.rgba | set_alpha: 0.16}};
+  --chip-pink-dark-text: var(--red-2);
+  --chip-pink-medium-text: var(--red-2);
+  --chip-pink-light-text: var(--red-2);
+  --chip-purple-dark-background: {{colors.magenta.default.rgba | set_alpha: 0.16}};
+  --chip-purple-medium-background: {{colors.magenta.default.rgba | set_alpha: 0.16}};
+  --chip-purple-light-background: {{colors.magenta.default.rgba | set_alpha: 0.16}};
+  --chip-purple-dark-text: var(--purple-2);
+  --chip-purple-medium-text: var(--purple-2);
+  --chip-purple-light-text: var(--purple-2);
+}

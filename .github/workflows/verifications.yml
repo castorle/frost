@@ -1,0 +1,54 @@
+# Vérifications rapides à chaque push et PR : rien n'est lancé (ni Hyprland ni Quickshell),
+# seulement la syntaxe et la cohérence des fichiers.
+name: Vérifications
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scripts shell (shellcheck)
+        run: shellcheck -S warning install.sh tools/*.sh
+
+      - name: Fichiers JSON
+        run: |
+          for f in $(git ls-files '*.json' '*.jsonc' | grep -v '^matugen/templates/'); do
+            python3 -I -c 'import json, sys; json.load(open(sys.argv[1]))' "$f" || { echo "JSON invalide : $f"; exit 1; }
+          done
+
+      - name: Config Hyprland (syntaxe Lua)
+        run: |
+          sudo apt-get install -y -qq lua5.4 >/dev/null
+          for f in hypr/*.lua; do luac5.4 -p "$f"; done
+
+      - name: Scripts Python
+        run: python3 -I -m py_compile tools/*.py
+
+      - name: Récurrences des agendas
+        run: TZ=Europe/Paris python3 -I tools/test-sync-calendar.py
+
+      - name: Réglages VSCodium (JSONC)
+        run: python3 -I tools/test-set-vscodium-theme.py
+
+      - name: Valeurs par défaut (Config.qml, Design.qml, hypr/*.lua)
+        run: python3 -I tools/check-defaults.py
+
+      - name: Structure QML (id ou propriété posés deux fois)
+        run: python3 -I tools/check-qml.py
+
+      - name: Syntaxe QML (qmllint)
+        run: |
+          pip install -q PySide6-Essentials
+          fail=0
+          for f in $(git ls-files '*.qml'); do
+            out=$(pyside6-qmllint "$f" 2>&1 | grep -A2 '\[syntax\]') && { echo "$out"; fail=1; }
+          done
+          exit $fail

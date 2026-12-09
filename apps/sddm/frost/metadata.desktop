@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Frost
+Description=Verre dépoli aux couleurs de frost
+Author=frost
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=frost
+Theme-API=2.0
+QtVersion=6

@@ -1,0 +1,37 @@
+{
+  "desktop": [
+    {
+      "id": "normal", "name": "Normal", "icon": "monitor", "default": true,
+      "description": "Réglages par défaut"
+    },
+    {
+      "id": "studio", "name": "Studio", "icon": "audio-waveform",
+      "description": "Ne pas déranger, veille suspendue, quantum PipeWire à 128",
+      "dnd": true, "inhibit": true,
+      "enter": ["pw-metadata -n settings 0 clock.force-quantum 128"],
+      "exit": ["pw-metadata -n settings 0 clock.force-quantum 0"]
+    },
+    {
+      "id": "vr", "name": "VR", "icon": "glasses", "requires": "vr",
+      "description": "Serveur WiVRn, Ne pas déranger, veille suspendue",
+      "dnd": true, "inhibit": true,
+      "enter": ["systemctl --user start wivrn.service"],
+      "exit": ["systemctl --user stop wivrn.service"]
+    }
+  ],
+  "power-profiles": [
+    {
+      "id": "eco", "name": "Éco", "icon": "leaf", "profile": "power-saver",
+      "description": "Économie d'énergie, sans animations ni flou",
+      "effects": false
+    },
+    {
+      "id": "balanced", "name": "Équilibré", "icon": "scale", "profile": "balanced", "default": true,
+      "description": "Profil d'énergie équilibré"
+    },
+    {
+      "id": "performance", "name": "Performance", "icon": "zap", "profile": "performance",
+      "description": "Performances maximales"
+    }
+  ]
+}

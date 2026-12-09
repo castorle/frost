@@ -1,0 +1,83 @@
+# Config matugen de frost (indépendante de celle de ii, ~/.config/matugen).
+# Lancée par services/Appearance.qml à chaque changement de thème, de mode ou de fond,
+# puis tools/apply-app-themes.sh (pas de post_hook : voir Appearance.qml).
+[config]
+version_check = false
+
+# Couleurs du terminal (et des thèmes d'applis), harmonisées avec l'accent :
+# {{colors.red.default.hex}}, {{colors.on_red_container.default.hex}}…
+[config.custom_colors]
+red = "#E06C75"
+green = "#98C379"
+yellow = "#E5C07B"
+magenta = "#C678DD"
+cyan = "#56B6C2"
+
+[templates.gtk3]
+input_path = '~/.config/quickshell/frost/matugen/templates/gtk-3.0/gtk.css'
+output_path = '~/.config/gtk-3.0/gtk.css'
+
+[templates.gtk4]
+input_path = '~/.config/quickshell/frost/matugen/templates/gtk-4.0/gtk.css'
+output_path = '~/.config/gtk-4.0/gtk.css'
+
+[templates.kitty]
+input_path = '~/.config/quickshell/frost/matugen/templates/kitty.conf'
+output_path = '~/.local/state/frost/kitty-colors.conf'
+
+# btop.conf : color_theme = "frost" (relu au lancement de btop)
+[templates.btop]
+input_path = '~/.config/quickshell/frost/matugen/templates/btop.theme'
+output_path = '~/.config/btop/themes/frost.theme'
+
+# VSCodium : extension « Frost » (apps/vscodium, installée par
+# tools/install-vscodium-theme.sh) ; VSCodium relit le thème quand le fichier change
+[templates.vscodium]
+input_path = '~/.config/quickshell/frost/matugen/templates/vscodium.json'
+output_path = '~/.vscode-oss/extensions/frost.frost-theme-1.0.0/themes/frost-color-theme.json'
+
+# Vesktop : thème activé dans Vencord (settings/settings.json, enabledThemes) et relu à
+# chaud ; fenêtre transparente (« transparent » de Vencord) pour le verre dépoli
+[templates.vesktop]
+input_path = '~/.config/quickshell/frost/matugen/templates/vesktop.css'
+output_path = '~/.config/vesktop/themes/frost.theme.css'
+
+# Obsidian : snippet copié dans chaque coffre connu (~/.config/obsidian/obsidian.json),
+# activé dans <coffre>/.obsidian/appearance.json et relu à chaud par Obsidian
+# (copie par tools/apply-app-themes.sh, lancé par Appearance.qml après matugen)
+[templates.obsidian]
+input_path = '~/.config/quickshell/frost/matugen/templates/obsidian.css'
+output_path = '~/.local/state/frost/obsidian.css'
+
+# Spotify (Spicetify) : thème « frost » (config-xpui.ini), appliqué à Spotify par
+# tools/apply-app-themes.sh (spicetify refresh)
+[templates.spicetify_colors]
+input_path = '~/.config/quickshell/frost/matugen/templates/spicetify/color.ini'
+output_path = '~/.config/spicetify/Themes/frost/color.ini'
+
+[templates.spicetify_css]
+input_path = '~/.config/quickshell/frost/matugen/templates/spicetify/user.css'
+output_path = '~/.config/spicetify/Themes/frost/user.css'
+
+# Zen : bloc de préférences (accent, transparence) inséré dans le user.js de chaque
+# profil par tools/apply-app-themes.sh ; appliqué au prochain lancement de Zen
+[templates.zen]
+input_path = '~/.config/quickshell/frost/matugen/templates/zen-user.js'
+output_path = '~/.local/state/frost/zen-user.js'
+
+# Écran de connexion et démarrage : palette lue par tools/install-system-themes.sh
+[templates.system_themes]
+input_path = '~/.config/quickshell/frost/matugen/templates/system-themes.conf'
+output_path = '~/.local/state/frost/system-themes.conf'
+
+# Applis Qt et KDE sous Hyprland : schéma KDE « Frost » lu par qt6ct-kde
+# (color_scheme_path de ~/.config/qt6ct/qt6ct.conf, activé par hypr/hyprland.lua)
+[templates.kde_colors]
+input_path = '~/.config/quickshell/frost/matugen/templates/kde-colors.colors'
+output_path = '~/.local/share/color-schemes/Frost.colors'
+
+# Steam (Millennium, thème Material-Theme en couleurs « Matugen ») : copié dans le thème
+# installé par tools/apply-app-themes.sh
+[templates.steam]
+input_path = '~/.config/quickshell/frost/matugen/templates/steam-material.css'
+output_path = '~/.local/state/frost/steam-material.css'

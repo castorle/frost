@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Frost
+Description=Démarrage aux couleurs de frost
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/frost
+ScriptFile=/usr/share/plymouth/themes/frost/frost.script

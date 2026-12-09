@@ -1,0 +1,6 @@
+# Écrit par le shell à l'exécution
+config/state.json
+# Généré par Quickshell pour qmlls (chemins propres à la machine)
+.qmlls.ini
+# Cache de Python (tools/*.py)
+__pycache__/
